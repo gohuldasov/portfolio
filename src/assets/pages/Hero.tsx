@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import heroImage from "../image1.png";
+import heroImage from "../2.png";
 
 const Hero = () => {
     const container = useRef<HTMLDivElement>(null);
@@ -60,11 +60,11 @@ const Hero = () => {
                     src={heroImage}
                     alt="Gohul Background Portrait"
                     style={{
-                        height: "80%",
+                        height: "90%",
                         width: "auto",
-                        maxWidth: "55%",
+                        maxWidth: "75%",
                         objectFit: "contain",
-                        opacity: 0.35,
+                        opacity: 0.18,
                     }}
                 />
             </div>
@@ -156,7 +156,7 @@ const Hero = () => {
                         boxShadow: "0 10px 30px rgba(0, 0, 0, 0.2), 0 0 20px var(--primary-glow)",
                     }}
                 >
-                   
+
                     <span className="text-xs font-bold tracking-[0.25em] uppercase" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                         Resume
                     </span>
@@ -243,7 +243,7 @@ const Hero = () => {
                             {/* Technical Experience Section */}
                             <div className="flex flex-col gap-4 border-b border-slate-200/80 pb-5">
                                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-1">TECHNICAL EXPERIENCE</h3>
-                                
+
                                 {/* Experience 1 */}
                                 <div className="flex flex-col gap-1.5">
                                     <div className="flex flex-col sm:flex-row justify-between text-xs sm:text-sm font-bold text-slate-900">
@@ -326,7 +326,7 @@ const Hero = () => {
                             {/* Projects Section */}
                             <div className="flex flex-col gap-3 border-b border-slate-200/80 pb-5">
                                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-1">PROJECTS</h3>
-                                
+
                                 <div className="text-xs space-y-1">
                                     <p className="font-bold text-slate-900">K-SMART</p>
                                     <p className="text-slate-700">• Developed a government service management application to digitize citizen requests and improve administrative workflows.</p>

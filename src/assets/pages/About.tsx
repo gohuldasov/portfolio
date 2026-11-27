@@ -10,7 +10,7 @@ const About = () => {
     const containerRef = useRef<HTMLDivElement>(null);
     const textRef = useRef<HTMLParagraphElement>(null);
 
-    const text = "I am a creative developer with a passion for building beautiful and functional digital experiences. I specialize in React, TypeScript, and modern web technologies — blending engineering precision with design artistry.";
+    const text = "I am a creative developer with a passion for building beautiful and functional digital experiences. I specialize in Python, Django,  React, TypeScript, and modern web technologies — blending engineering precision with design artistry.";
     const words = text.split(" ");
 
     useGSAP(() => {

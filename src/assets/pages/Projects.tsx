@@ -1,100 +1,18 @@
 import { useRef, useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-
+import ksmartlogin from "../K-SMART Citizen Login Portal.png";
+import ksmarthome from "../ksmarthome.png"
+import ksmartservices from "../K-SMART Government Services Portal (1).png"
+import ksmartfeatures from "../K-SMART Features Portal.png"
+import peopleshome from "../People’s Voice Civic Dashboard.png"
+import peoplelogin from "../People’s Voice Login Screen.png"
+import peoplecomplaint from "../People’s Voice Complaint Form.png"
+import peopleemergency from"../People’s Voice Emergency Dashboard.png"
 gsap.registerPlugin(ScrollTrigger);
 
-// Helper function to generate clean SVG UI mockups for project gallery slides
-const createProjectMockupSvg = (title: string, color: string, slideNumber: number, slideTitle: string, subtitle: string) => {
-    const encoded = encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="100%" height="100%">
-            <defs>
-                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#0f172a" />
-                    <stop offset="100%" stop-color="#1e293b" />
-                </linearGradient>
-                <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="${color}" />
-                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.8" />
-                </linearGradient>
-            </defs>
-            
-            <!-- Canvas background -->
-            <rect width="1000" height="600" fill="url(#bgGrad)" rx="20" />
-            <rect width="996" height="596" x="2" y="2" fill="none" stroke="${color}" stroke-opacity="0.3" stroke-width="2" rx="18" />
-            
-            <!-- Grid lines background -->
-            <path d="M0 100 H1000 M0 200 H1000 M0 300 H1000 M0 400 H1000 M0 500 H1000" stroke="#334155" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="4,4" />
-            <path d="M200 0 V600 M400 0 V600 M600 0 V600 M800 0 V600" stroke="#334155" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="4,4" />
-
-            <!-- Header UI bar -->
-            <rect x="40" y="40" width="920" height="50" fill="#1e293b" rx="12" stroke="#475569" stroke-width="1" />
-            <circle cx="70" cy="65" r="7" fill="#ef4444" />
-            <circle cx="92" cy="65" r="7" fill="#f59e0b" />
-            <circle cx="114" cy="65" r="7" fill="#10b981" />
-            <rect x="150" y="53" width="300" height="24" fill="#0f172a" rx="6" />
-            <text x="165" y="70" fill="#94a3b8" font-family="sans-serif" font-size="12">https://${title.toLowerCase()}.app/dashboard/slide-${slideNumber}</text>
-            
-            <!-- Main Content Card -->
-            <rect x="40" y="110" width="600" height="440" fill="#0f172a" rx="16" stroke="#334155" stroke-width="1" />
-            
-            <!-- Dynamic Graphics based on slide number -->
-            ${slideNumber === 1 ? `
-                <rect x="70" y="140" width="540" height="180" fill="url(#accentGrad)" opacity="0.15" rx="12" />
-                <path d="M70 280 Q 200 160 340 240 T 610 180" fill="none" stroke="${color}" stroke-width="4" />
-                <circle cx="340" cy="240" r="8" fill="${color}" />
-                <rect x="70" y="340" width="250" height="18" fill="#334155" rx="4" />
-                <rect x="70" y="370" width="400" height="14" fill="#1e293b" rx="4" />
-                <rect x="70" y="395" width="320" height="14" fill="#1e293b" rx="4" />
-                <rect x="70" y="440" width="160" height="45" fill="${color}" rx="8" />
-                <text x="115" y="468" fill="#0f172a" font-family="sans-serif" font-weight="bold" font-size="14">Explore Feature</text>
-            ` : slideNumber === 2 ? `
-                <g fill="${color}" opacity="0.8">
-                    <rect x="80" y="380" width="45" height="120" rx="4" />
-                    <rect x="145" y="320" width="45" height="180" rx="4" />
-                    <rect x="210" y="240" width="45" height="260" rx="4" />
-                    <rect x="275" y="180" width="45" height="320" rx="4" />
-                    <rect x="340" y="290" width="45" height="210" rx="4" />
-                    <rect x="405" y="140" width="45" height="360" rx="4" />
-                    <rect x="470" y="220" width="45" height="280" rx="4" />
-                </g>
-                <text x="80" y="160" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="18">Performance Metrics</text>
-            ` : slideNumber === 3 ? `
-                <circle cx="340" cy="300" r="120" fill="none" stroke="#334155" stroke-width="20" />
-                <circle cx="340" cy="300" r="120" fill="none" stroke="${color}" stroke-width="20" stroke-dasharray="754" stroke-dashoffset="200" stroke-linecap="round" />
-                <text x="340" y="295" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="36">98.4%</text>
-                <text x="340" y="325" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="14">Efficiency Score</text>
-            ` : `
-                <g stroke="${color}" stroke-width="2" fill="none">
-                    <circle cx="200" cy="250" r="40" />
-                    <circle cx="480" cy="200" r="30" />
-                    <circle cx="380" cy="400" r="50" />
-                    <line x1="200" y1="250" x2="480" y2="200" stroke-dasharray="4,4" />
-                    <line x1="480" y1="200" x2="380" y2="400" />
-                    <line x1="200" y1="250" x2="380" y2="400" />
-                </g>
-                <text x="80" y="160" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="18">Interactive Architecture</text>
-            `}
-
-            <!-- Side Widgets Panel -->
-            <rect x="660" y="110" width="300" height="440" fill="#1e293b" rx="16" stroke="#334155" stroke-width="1" />
-            <text x="690" y="155" fill="${color}" font-family="sans-serif" font-weight="bold" font-size="14" letter-spacing="2">SCREENSHOT ${slideNumber} OF 4</text>
-            <text x="690" y="190" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="20">${slideTitle}</text>
-            <text x="690" y="225" fill="#94a3b8" font-family="sans-serif" font-size="13" width="240">${subtitle}</text>
-            
-            <rect x="690" y="290" width="240" height="1" fill="#334155" />
-
-            <rect x="690" y="320" width="240" height="50" fill="#0f172a" rx="8" />
-            <text x="710" y="350" fill="#e2e8f0" font-family="sans-serif" font-size="12">✓ High Resolution Render</text>
-            <rect x="690" y="380" width="240" height="50" fill="#0f172a" rx="8" />
-            <text x="710" y="410" fill="#e2e8f0" font-family="sans-serif" font-size="12">✓ Live Interactive State</text>
-            <rect x="690" y="440" width="240" height="50" fill="#0f172a" rx="8" />
-            <text x="710" y="470" fill="#e2e8f0" font-family="sans-serif" font-size="12">✓ Responsive Mobile Layout</text>
-        </svg>
-    `);
-    return `data:image/svg+xml;utf8,${encoded}`;
-};
 
 export interface ProjectItem {
     id: string;
@@ -126,26 +44,10 @@ const projects: ProjectItem[] = [
         ],
         technologies: ["Python", "Django", "React", "Tailwind CSS", "MySQL", "AWS S3", "REST APIs"],
         images: [
-            {
-                title: "Service Portal Overview",
-                subtitle: "Centralized citizen service catalog and application tracking portal.",
-                url: createProjectMockupSvg("K-SMART", "#38bdf8", 1, "Service Portal Overview", "Centralized citizen service catalog and application tracking portal.")
-            },
-            {
-                title: "Application Workflow Engine",
-                subtitle: "Real-time verification stages and automated approval routing.",
-                url: createProjectMockupSvg("K-SMART", "#38bdf8", 2, "Application Workflow Engine", "Real-time verification stages and automated approval routing.")
-            },
-            {
-                title: "Document Vault & AWS Storage",
-                subtitle: "Encrypted citizen document uploads and secure AWS S3 bucket storage.",
-                url: createProjectMockupSvg("K-SMART", "#38bdf8", 3, "Document Vault & AWS Storage", "Encrypted citizen document uploads and secure AWS S3 bucket storage.")
-            },
-            {
-                title: "Administrative Analytics",
-                subtitle: "Municipal department performance metrics and response telemetry.",
-                url: createProjectMockupSvg("K-SMART", "#38bdf8", 4, "Administrative Analytics", "Municipal department performance metrics and response telemetry.")
-            }
+            { title: "Service Portal Overview",       subtitle: "Centralized citizen service catalog and application tracking portal.",       url: ksmartlogin },
+            { title: "Application Workflow Engine",   subtitle: "Real-time verification stages and automated approval routing.",               url: ksmarthome },
+            { title: "Document Vault & AWS Storage",  subtitle: "Encrypted citizen document uploads and secure AWS S3 bucket storage.",        url: ksmartservices },
+            { title: "Administrative Analytics",      subtitle: "Municipal department performance metrics and response telemetry.",             url: ksmartfeatures },
         ]
     },
     {
@@ -164,26 +66,10 @@ const projects: ProjectItem[] = [
         ],
         technologies: ["Python", "Django", "JavaScript", "HTML5", "CSS3", "MySQL", "REST APIs"],
         images: [
-            {
-                title: "Public Incident Map",
-                subtitle: "Interactive spatial map of reported community safety alerts.",
-                url: createProjectMockupSvg("PeoplesVoice", "#fb923c", 1, "Public Incident Map", "Interactive spatial map of reported community safety alerts.")
-            },
-            {
-                title: "Grievance Dispatch System",
-                subtitle: "Automated routing of public reports to assigned municipal departments.",
-                url: createProjectMockupSvg("PeoplesVoice", "#fb923c", 2, "Grievance Dispatch System", "Automated routing of public reports to assigned municipal departments.")
-            },
-            {
-                title: "Evidence & Media Vault",
-                subtitle: "Secure file validation and verification system for submitted media.",
-                url: createProjectMockupSvg("PeoplesVoice", "#fb923c", 3, "Evidence & Media Vault", "Secure file validation and verification system for submitted media.")
-            },
-            {
-                title: "Resolution Metrics",
-                subtitle: "Real-time officer response metrics and department SLA dashboards.",
-                url: createProjectMockupSvg("PeoplesVoice", "#fb923c", 4, "Resolution Metrics", "Real-time officer response metrics and department SLA dashboards.")
-            }
+            { title: "Public Incident Map",      subtitle: "Interactive spatial map of reported community safety alerts.",                       url: peoplelogin },
+            { title: "Grievance Dispatch System", subtitle: "Automated routing of public reports to assigned municipal departments.",            url: peopleshome },
+            { title: "Evidence & Media Vault",   subtitle: "Secure file validation and verification system for submitted media.",                 url: peoplecomplaint },
+            { title: "Resolution Metrics",       subtitle: "Real-time officer response metrics and department SLA dashboards.",                   url: peopleemergency },
         ]
     },
     {
@@ -202,26 +88,10 @@ const projects: ProjectItem[] = [
         ],
         technologies: ["Python", "Django", "JavaScript", "HTML5", "CSS3", "SQLite"],
         images: [
-            {
-                title: "Donor Match Engine",
-                subtitle: "Immediate matching based on location and rare blood group availability.",
-                url: createProjectMockupSvg("RedDrop", "#f43f5e", 1, "Donor Match Engine", "Immediate matching based on location and rare blood group availability.")
-            },
-            {
-                title: "Inventory Command Dashboard",
-                subtitle: "Live batch monitoring, unit counts, and shelf life telemetry.",
-                url: createProjectMockupSvg("RedDrop", "#f43f5e", 2, "Inventory Command Dashboard", "Live batch monitoring, unit counts, and shelf life telemetry.")
-            },
-            {
-                title: "Emergency Alert Hub",
-                subtitle: "Automated notification dispatches to available registered donors.",
-                url: createProjectMockupSvg("RedDrop", "#f43f5e", 3, "Emergency Alert Hub", "Automated notification dispatches to available registered donors.")
-            },
-            {
-                title: "Hospital Request Logs",
-                subtitle: "Verified hospital requisition pipeline and dispatch records.",
-                url: createProjectMockupSvg("RedDrop", "#f43f5e", 4, "Hospital Request Logs", "Verified hospital requisition pipeline and dispatch records.")
-            }
+            { title: "Donor Match Engine",          subtitle: "Immediate matching based on location and rare blood group availability.",        url: "" },
+            { title: "Inventory Command Dashboard", subtitle: "Live batch monitoring, unit counts, and shelf life telemetry.",                  url: "" },
+            { title: "Emergency Alert Hub",         subtitle: "Automated notification dispatches to available registered donors.",              url: "" },
+            { title: "Hospital Request Logs",       subtitle: "Verified hospital requisition pipeline and dispatch records.",                   url: "" },
         ]
     },
     {
@@ -240,26 +110,10 @@ const projects: ProjectItem[] = [
         ],
         technologies: ["React", "TypeScript", "Redux Toolkit", "REST APIs", "Tailwind CSS", "Git"],
         images: [
-            {
-                title: "Server Fleet Overview",
-                subtitle: "Real-time cloud instance CPU, RAM, and disk utilization metrics.",
-                url: createProjectMockupSvg("Cloudstick", "#a78bfa", 1, "Server Fleet Overview", "Real-time cloud instance CPU, RAM, and disk utilization metrics.")
-            },
-            {
-                title: "DNS & Domain Configurator",
-                subtitle: "Automated record propagation and custom zone management UI.",
-                url: createProjectMockupSvg("Cloudstick", "#a78bfa", 2, "DNS & Domain Configurator", "Automated record propagation and custom zone management UI.")
-            },
-            {
-                title: "Database Cluster Provisioning",
-                subtitle: "One-click MySQL and PostgreSQL database cluster deployment wizard.",
-                url: createProjectMockupSvg("Cloudstick", "#a78bfa", 3, "Database Cluster Provisioning", "One-click MySQL and PostgreSQL database cluster deployment wizard.")
-            },
-            {
-                title: "Real-Time Telemetry & Logs",
-                subtitle: "Sub-second server event logging and activity audit streams.",
-                url: createProjectMockupSvg("Cloudstick", "#a78bfa", 4, "Real-Time Telemetry & Logs", "Sub-second server event logging and activity audit streams.")
-            }
+            { title: "Server Fleet Overview",          subtitle: "Real-time cloud instance CPU, RAM, and disk utilization metrics.",           url: "" },
+            { title: "DNS & Domain Configurator",      subtitle: "Automated record propagation and custom zone management UI.",                url: "" },
+            { title: "Database Cluster Provisioning",  subtitle: "One-click MySQL and PostgreSQL database cluster deployment wizard.",         url: "" },
+            { title: "Real-Time Telemetry & Logs",     subtitle: "Sub-second server event logging and activity audit streams.",               url: "" },
         ]
     }
 ];
@@ -600,7 +454,7 @@ const Projects = () => {
             {/* ══════════════════════════════════════════════════════════════
                PROJECT DETAIL MODAL (Human Editorial Portfolio Layout)
                ══════════════════════════════════════════════════════════════ */}
-            {activeProject && (
+            {activeProject && createPortal(
                 <div
                     className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 md:p-8 bg-black/50 backdrop-blur-md animate-fadeIn"
                     onClick={closeModal}
@@ -646,11 +500,20 @@ const Projects = () => {
                         {/* 2. IMAGE PREVIEW GALLERY */}
                         <div className="flex flex-col gap-3">
                             <div className="relative w-full aspect-[16/9.5] sm:aspect-[16/9] rounded-2xl overflow-hidden bg-slate-900 border border-stone-200 group">
-                                <img
-                                    src={activeProject.images[currentImgIndex].url}
-                                    alt={`${activeProject.title} slide ${currentImgIndex + 1}`}
-                                    className="w-full h-full object-cover transition-opacity duration-300"
-                                />
+                                {activeProject.images[currentImgIndex].url ? (
+                                    <img
+                                        src={activeProject.images[currentImgIndex].url}
+                                        alt={`${activeProject.title} slide ${currentImgIndex + 1}`}
+                                        className="w-full h-full object-cover transition-opacity duration-300"
+                                    />
+                                ) : (
+                                    <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-slate-900">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1} stroke="#475569" className="w-16 h-16 opacity-40">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M6.75 3h10.5A2.25 2.25 0 0119.5 5.25v13.5A2.25 2.25 0 0117.25 21H6.75A2.25 2.25 0 014.5 18.75V5.25A2.25 2.25 0 016.75 3z" />
+                                        </svg>
+                                        <p className="text-slate-500 text-xs font-mono tracking-widest uppercase">Image coming soon</p>
+                                    </div>
+                                )}
 
                                 {/* Left Nav Arrow */}
                                 <button
@@ -755,7 +618,7 @@ const Projects = () => {
                         </div>
                     </div>
                 </div>
-            )}
+            , document.body)}
         </section>
     );
 };
