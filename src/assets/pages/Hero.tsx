@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import heroImage from "../2.png";
+import heroImage from "../portrait_transparent.png";
 
 const Hero = () => {
     const container = useRef<HTMLDivElement>(null);

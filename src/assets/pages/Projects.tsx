@@ -7,10 +7,10 @@ import ksmartlogin from "../K-SMART Citizen Login Portal.png";
 import ksmarthome from "../ksmarthome.png"
 import ksmartservices from "../K-SMART Government Services Portal (1).png"
 import ksmartfeatures from "../K-SMART Features Portal.png"
-import peopleshome from "../People’s Voice Civic Dashboard.png"
+import peopleshome from "../People’s Voice Home Dashboard.png"
 import peoplelogin from "../People’s Voice Login Screen.png"
-import peoplecomplaint from "../People’s Voice Complaint Form.png"
-import peopleemergency from"../People’s Voice Emergency Dashboard.png"
+import peoplecomplaint from "../Teal Submit Complaint Dashboard.png"
+import peopleemergency from"../Emergency Assistance Dashboard.png"
 gsap.registerPlugin(ScrollTrigger);
 
 
@@ -32,7 +32,7 @@ const projects: ProjectItem[] = [
         id: "01",
         title: "K-SMART",
         category: "E-Governance App",
-        tag: "Python · Django · React",
+        tag: "Python · Django · HTML · CSS",
         color: "#38bdf8",
         description: "Government service management platform streamlining citizen requests and service workflows.",
         longDescription: "K-SMART is a comprehensive e-governance service management system designed to streamline municipal service deliveries, certificate issuance, and citizen applications. Built with Python (Django) on the backend and React with Tailwind CSS on the frontend, utilizing MySQL and AWS S3 for secure file storage.",
@@ -42,7 +42,7 @@ const projects: ProjectItem[] = [
             "AWS S3 Document Vault & Cloud Storage Integration",
             "Responsive React & Tailwind CSS Dashboard Interface"
         ],
-        technologies: ["Python", "Django", "React", "Tailwind CSS", "MySQL", "AWS S3", "REST APIs"],
+        technologies: ["Python", "Django", "HTML", "Tailwind CSS", "MySQL", "AWS S3", "REST APIs"],
         images: [
             { title: "Service Portal Overview",       subtitle: "Centralized citizen service catalog and application tracking portal.",       url: ksmartlogin },
             { title: "Application Workflow Engine",   subtitle: "Real-time verification stages and automated approval routing.",               url: ksmarthome },
