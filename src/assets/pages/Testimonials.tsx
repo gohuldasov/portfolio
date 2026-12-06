@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import ajith from "../ajith.jpeg"
 
 const Testimonials = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -9,20 +10,20 @@ const Testimonials = () => {
 
     const testimonials = [
         {
-            name: "Samiksha Pawar",
-            role: "Software Engineer @Conexao",
+            name: "SUSMITHA",
+            role: "Project Manager @Cloudhouse Technologies",
             image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
             text: "Gohul is a very artistic person. His ability to blend aesthetics with engineering is truly rare. An amazing collaborator for any digital product."
         },
         {
-            name: "John Doe",
-            role: "Product Manager @TechFlow",
-            image: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=150&q=80",
+            name: "AJITH",
+            role: "Team Lead @Cloudhouse Technologies",
+            image: ajith,
             text: "An exceptional developer who brings creativity to every project. The attention to detail in animations and interactions is outstanding."
         },
         {
-            name: "Jane Smith",
-            role: "Creative Director @DesignStudio",
+            name: "RAHUL RAJ ",
+            role: "Founder-Pitute",
             image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80",
             text: "One of the best collaborators I've worked with. He understands the balance between aesthetics and functionality perfectly."
         }

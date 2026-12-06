@@ -94,28 +94,7 @@ const projects: ProjectItem[] = [
             { title: "Hospital Request Logs",       subtitle: "Verified hospital requisition pipeline and dispatch records.",                   url: "" },
         ]
     },
-    {
-        id: "04",
-        title: "CLOUDSTICK V2",
-        category: "Cloud Infrastructure",
-        tag: "React · TypeScript · Redux",
-        color: "#a78bfa",
-        description: "Real-time server provisioning and cloud administration dashboard engineered for Cloudhouse.",
-        longDescription: "Cloudstick (V2) is an enterprise cloud management platform. Gohul engineered real-time server provisioning dashboards, DNS automation, and production-grade UI modules for server administration, database configuration, and network security using React, TypeScript, and Redux Toolkit.",
-        features: [
-            "Real-Time Server Provisioning Dashboards",
-            "Redux Toolkit Global State & Telemetry Management",
-            "Automated DNS, Firewall & Database Configuration UI",
-            "Agile Collaborated Production Deployment Modules"
-        ],
-        technologies: ["React", "TypeScript", "Redux Toolkit", "REST APIs", "Tailwind CSS", "Git"],
-        images: [
-            { title: "Server Fleet Overview",          subtitle: "Real-time cloud instance CPU, RAM, and disk utilization metrics.",           url: "" },
-            { title: "DNS & Domain Configurator",      subtitle: "Automated record propagation and custom zone management UI.",                url: "" },
-            { title: "Database Cluster Provisioning",  subtitle: "One-click MySQL and PostgreSQL database cluster deployment wizard.",         url: "" },
-            { title: "Real-Time Telemetry & Logs",     subtitle: "Sub-second server event logging and activity audit streams.",               url: "" },
-        ]
-    }
+   
 ];
 
 const ProjectCard = ({ project, onClick }: { project: ProjectItem; onClick: () => void }) => {
