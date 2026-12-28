@@ -44,10 +44,10 @@ const projects: ProjectItem[] = [
         ],
         technologies: ["Python", "Django", "HTML", "Tailwind CSS", "MySQL", "AWS S3", "REST APIs"],
         images: [
-            { title: "Service Portal Overview",       subtitle: "Centralized citizen service catalog and application tracking portal.",       url: ksmartlogin },
-            { title: "Application Workflow Engine",   subtitle: "Real-time verification stages and automated approval routing.",               url: ksmarthome },
-            { title: "Document Vault & AWS Storage",  subtitle: "Encrypted citizen document uploads and secure AWS S3 bucket storage.",        url: ksmartservices },
-            { title: "Administrative Analytics",      subtitle: "Municipal department performance metrics and response telemetry.",             url: ksmartfeatures },
+            { title: "Citizen Login Portal",        subtitle: "Secure authentication gateway for citizens and municipal officials.",          url: ksmartlogin },
+            { title: "K-SMART Home Dashboard",      subtitle: "Centralized citizen overview with quick access to active requests.",          url: ksmarthome },
+            { title: "Government Services Portal",  subtitle: "Unified catalog of municipal certificates, permits, and public services.",   url: ksmartservices },
+            { title: "Platform Features Portal",    subtitle: "Interactive showcase of digital governance tools and workflow capabilities.",  url: ksmartfeatures },
         ]
     },
     {
@@ -66,10 +66,10 @@ const projects: ProjectItem[] = [
         ],
         technologies: ["Python", "Django", "JavaScript", "HTML5", "CSS3", "MySQL", "REST APIs"],
         images: [
-            { title: "Public Incident Map",      subtitle: "Interactive spatial map of reported community safety alerts.",                       url: peoplelogin },
-            { title: "Grievance Dispatch System", subtitle: "Automated routing of public reports to assigned municipal departments.",            url: peopleshome },
-            { title: "Evidence & Media Vault",   subtitle: "Secure file validation and verification system for submitted media.",                 url: peoplecomplaint },
-            { title: "Resolution Metrics",       subtitle: "Real-time officer response metrics and department SLA dashboards.",                   url: peopleemergency },
+            { title: "Citizen Login Screen",        subtitle: "Secure role-based sign-in for citizens and safety authorities.",             url: peoplelogin },
+            { title: "People's Voice Home",         subtitle: "Main dashboard highlighting recent alerts, reports, and quick actions.",       url: peopleshome },
+            { title: "Submit Complaint Dashboard",  subtitle: "Guided incident reporting form with category selection and media upload.",    url: peoplecomplaint },
+            { title: "Emergency Assistance Hub",    subtitle: "Rapid-response dashboard for urgent SOS alerts and emergency contacts.",      url: peopleemergency },
         ]
     },
     {
