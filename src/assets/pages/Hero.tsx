@@ -7,7 +7,7 @@ const Hero = () => {
     const container = useRef<HTMLDivElement>(null);
     const topWatermarkRef = useRef<HTMLDivElement>(null);
     const bottomTitleRef = useRef<HTMLHeadingElement>(null);
-    const cardRef = useRef<HTMLAnchorElement>(null);
+    const resumeBtnRef = useRef<HTMLButtonElement>(null);
 
     const [isResumeOpen, setIsResumeOpen] = useState(false);
 
@@ -23,28 +23,50 @@ const Hero = () => {
     }, [isResumeOpen]);
 
     useGSAP(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
         const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
         tl.fromTo(topWatermarkRef.current,
-            { opacity: 0 },
-            { opacity: 1, duration: 1.2 }
+            { opacity: 0, scale: 1.04 },
+            { opacity: 1, scale: 1, duration: 1.3 }
+        ).fromTo(".hero-crosshair",
+            { opacity: 0, scale: 0.5, rotation: -45 },
+            { opacity: 0.35, scale: 1, rotation: 0, duration: 0.7, stagger: 0.08 },
+            "-=0.9"
         ).fromTo(".hero-bio-text",
             { opacity: 0, x: -24 },
-            { opacity: 1, x: 0, duration: 0.7 },
+            { opacity: 1, x: 0, duration: 0.8 },
             "-=0.8"
         ).fromTo(".hero-bg-image",
             { opacity: 0, scale: 1.06 },
             { opacity: 1, scale: 1, duration: 1.4 },
-            "-=0.5"
-        ).fromTo(bottomTitleRef.current,
-            { opacity: 0, y: 30 },
-            { opacity: 1, y: 0, duration: 0.8 },
             "-=0.6"
-        ).fromTo(cardRef.current,
-            { opacity: 0, y: 24, scale: 0.93 },
+        ).fromTo(bottomTitleRef.current,
+            { opacity: 0, y: 36 },
+            { opacity: 1, y: 0, duration: 0.9 },
+            "-=0.8"
+        ).fromTo(resumeBtnRef.current,
+            { opacity: 0, y: 24, scale: 0.92 },
             { opacity: 1, y: 0, scale: 1, duration: 0.7 },
             "-=0.6"
         );
+
+        // Smooth mouse-driven parallax for watermark name only (portrait stays fixed)
+        if (topWatermarkRef.current) {
+            const wmX = gsap.quickTo(topWatermarkRef.current, "x", { duration: 1.1, ease: "power3.out" });
+            const wmY = gsap.quickTo(topWatermarkRef.current, "y", { duration: 1.1, ease: "power3.out" });
+
+            const onMove = (e: MouseEvent) => {
+                const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+                const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+                wmX(nx * 14);
+                wmY(ny * 10);
+            };
+
+            window.addEventListener("mousemove", onMove, { passive: true });
+            return () => window.removeEventListener("mousemove", onMove);
+        }
     }, { scope: container });
 
     return (
@@ -71,7 +93,7 @@ const Hero = () => {
 
             {/* Blueprint Corner Crosshairs */}
             {["top-4 left-6", "top-4 right-6", "bottom-4 left-6", "bottom-4 right-6"].map((pos, i) => (
-                <div key={i} className={`absolute ${pos} text-sm font-mono text-[var(--primary)] opacity-35 pointer-events-none select-none z-10`}>+</div>
+                <div key={i} className={`hero-crosshair absolute ${pos} text-sm font-mono text-[var(--primary)] opacity-35 pointer-events-none select-none z-10`}>+</div>
             ))}
 
             {/* Giant Watermark GOHUL */}
@@ -147,8 +169,18 @@ const Hero = () => {
 
                 {/* Resume Button – Bottom Right */}
                 <button
+                    ref={resumeBtnRef}
                     onClick={() => setIsResumeOpen(true)}
-                    className="flex items-center gap-3 px-6 py-3.5 rounded-full transition-all duration-300 hover:scale-105 group cursor-pointer shadow-xl"
+                    onMouseMove={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const x = (e.clientX - rect.left - rect.width / 2) * 0.25;
+                        const y = (e.clientY - rect.top - rect.height / 2) * 0.25;
+                        gsap.to(e.currentTarget, { x, y, duration: 0.35, ease: "power2.out" });
+                    }}
+                    onMouseLeave={(e) => {
+                        gsap.to(e.currentTarget, { x: 0, y: 0, duration: 0.6, ease: "elastic.out(1, 0.4)" });
+                    }}
+                    className="flex items-center gap-3 px-6 py-3.5 rounded-full transition-shadow duration-300 hover:scale-105 group cursor-pointer shadow-xl"
                     style={{
                         background: "#1c1917",
                         color: "#ffffff",

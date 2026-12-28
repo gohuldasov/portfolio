@@ -1,3 +1,6 @@
+import { useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Hero from "./assets/pages/Hero";
 import About from "./assets/pages/About";
 import Projects from "./assets/pages/Projects";
@@ -12,7 +15,14 @@ import CustomCursor from "./components/CustomCursor";
 import ScrollProgress from "./components/ScrollProgress";
 import MathBackgroundOverlay from "./components/MathBackgroundOverlay";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const App = () => {
+  useEffect(() => {
+    gsap.ticker.lagSmoothing(0);
+    ScrollTrigger.defaults({ fastScrollEnd: true });
+  }, []);
+
   return (
     <div
       className="relative min-h-screen text-[var(--text)] selection:bg-[var(--primary)] selection:text-white"

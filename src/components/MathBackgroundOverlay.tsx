@@ -1,10 +1,33 @@
-import React from "react";
+import React, { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export const MathBackgroundOverlay: React.FC = () => {
+    const svgRef = useRef<SVGSVGElement>(null);
+
+    useGSAP(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (!svgRef.current) return;
+
+        gsap.to(svgRef.current, {
+            yPercent: -6,
+            ease: "none",
+            scrollTrigger: {
+                trigger: document.documentElement,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 1.5,
+            },
+        });
+    });
+
     return (
         <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none opacity-[0.11] text-black">
             {/* Organic, Randomly Scattered Math Formulas & Geometric Drawings Wallpaper */}
-            <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <svg ref={svgRef} className="w-full h-[112%] will-change-transform" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <pattern id="random-math-doodle-pattern" width="600" height="900" patternUnits="userSpaceOnUse">
 

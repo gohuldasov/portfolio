@@ -1,4 +1,33 @@
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger);
+
 const Footer = () => {
+    const footerRef = useRef<HTMLElement>(null);
+
+    useGSAP(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        gsap.fromTo(
+            ".footer-reveal",
+            { y: 24, opacity: 0 },
+            {
+                y: 0,
+                opacity: 1,
+                duration: 0.8,
+                stagger: 0.12,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: footerRef.current,
+                    start: "top 92%",
+                },
+            }
+        );
+    }, { scope: footerRef });
+
     const socialLinks = [
         {
             name: "LinkedIn",
@@ -15,9 +44,9 @@ const Footer = () => {
     ];
 
     return (
-        <footer className="bg-[var(--background)] py-20 px-6 md:px-24 border-t border-[var(--glass-border)] text-[var(--text)]">
+        <footer ref={footerRef} className="bg-[var(--background)] py-20 px-6 md:px-24 border-t border-[var(--glass-border)] text-[var(--text)]">
             <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
-                <div className="flex flex-col items-center md:items-start gap-4">
+                <div className="footer-reveal flex flex-col items-center md:items-start gap-4">
                     <div className="text-3xl font-bold tracking-tighter uppercase leading-none">
                         <span className="text-[var(--primary)]">G</span>D
                     </div>
@@ -30,7 +59,7 @@ const Footer = () => {
                     </p>
                 </div>
 
-                <div className="flex flex-col items-center md:items-end gap-6">
+                <div className="footer-reveal flex flex-col items-center md:items-end gap-6">
                     <div className="flex items-center gap-8">
                         {socialLinks.map((social) => (
                             <a

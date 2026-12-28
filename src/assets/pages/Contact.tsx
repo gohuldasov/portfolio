@@ -182,7 +182,16 @@ const Contact = () => {
                                     <Form.Item className="mt-6">
                                         <button
                                             type="submit"
-                                            className="w-full h-14 rounded-2xl bg-(--primary) text-white font-bold text-xs uppercase tracking-[0.3em] hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] transition-all duration-300 cursor-pointer"
+                                            onMouseMove={(e) => {
+                                                const rect = e.currentTarget.getBoundingClientRect();
+                                                const x = (e.clientX - rect.left - rect.width / 2) * 0.12;
+                                                const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
+                                                gsap.to(e.currentTarget, { x, y, duration: 0.3, ease: "power2.out" });
+                                            }}
+                                            onMouseLeave={(e) => {
+                                                gsap.to(e.currentTarget, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.4)" });
+                                            }}
+                                            className="w-full h-14 rounded-2xl bg-(--primary) text-white font-bold text-xs uppercase tracking-[0.3em] hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(56,189,248,0.3)] transition-shadow duration-300 cursor-pointer"
                                         >
                                             Send Message
                                         </button>
