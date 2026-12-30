@@ -72,8 +72,41 @@ const Experience = () => {
                 }
             );
 
-            // Timeline line growth on scroll
+            // Timeline line growth on scroll + reveal cards when the line reaches each dot
             if (journeyListRef.current) {
+                const cards = gsap.utils.toArray<HTMLElement>(".exp-milestone-card");
+                const dots = gsap.utils.toArray<HTMLElement>(".exp-dot");
+                const lineTrack = journeyListRef.current.querySelector<HTMLElement>(".exp-timeline-track");
+
+                // Only show the first card initially; hide subsequent cards & dots until the line reaches them
+                cards.forEach((card, i) => {
+                    gsap.set(card, i === 0 ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 });
+                });
+                dots.forEach((dot, i) => {
+                    gsap.set(dot, i === 0 ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 });
+                });
+
+                // Track revealed state so animations only trigger on threshold crossings
+                const revealed = cards.map((_, i) => i === 0);
+
+                // First card entrance when section enters view
+                if (cards[0]) {
+                    gsap.fromTo(
+                        cards[0],
+                        { y: 40, opacity: 0 },
+                        {
+                            y: 0,
+                            opacity: 1,
+                            duration: 0.8,
+                            ease: "power3.out",
+                            scrollTrigger: {
+                                trigger: journeyListRef.current,
+                                start: "top 75%",
+                            },
+                        }
+                    );
+                }
+
                 gsap.fromTo(
                     ".exp-timeline-line-growth",
                     { scaleY: 0 },
@@ -82,30 +115,40 @@ const Experience = () => {
                         ease: "none",
                         scrollTrigger: {
                             trigger: journeyListRef.current,
-                            start: "top 70%",
-                            end: "bottom 80%",
+                            start: "top 65%",
+                            end: "bottom 75%",
                             scrub: 0.5,
+                            onUpdate: (self) => {
+                                if (!lineTrack) return;
+                                const trackRect = lineTrack.getBoundingClientRect();
+                                const trackHeight = trackRect.height || 1;
+
+                                dots.forEach((dot, i) => {
+                                    if (i === 0) return;
+                                    const dotRect = dot.getBoundingClientRect();
+                                    const dotCenter = dotRect.top + dotRect.height / 2 - trackRect.top;
+                                    const threshold = Math.min(0.98, Math.max(0.05, dotCenter / trackHeight));
+                                    const shouldShow = self.progress >= threshold;
+
+                                    if (shouldShow && !revealed[i]) {
+                                        revealed[i] = true;
+                                        gsap.to(dot, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)", overwrite: "auto" });
+                                        if (cards[i]) {
+                                            gsap.to(cards[i], { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", overwrite: "auto" });
+                                        }
+                                    } else if (!shouldShow && revealed[i]) {
+                                        revealed[i] = false;
+                                        gsap.to(dot, { scale: 0, opacity: 0, duration: 0.25, ease: "power2.in", overwrite: "auto" });
+                                        if (cards[i]) {
+                                            gsap.to(cards[i], { y: 50, opacity: 0, duration: 0.35, ease: "power2.in", overwrite: "auto" });
+                                        }
+                                    }
+                                });
+                            },
                         },
                     }
                 );
             }
-
-            // Staggered entrance for milestone cards
-            gsap.fromTo(
-                ".exp-milestone-card",
-                { y: 60, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.8,
-                    stagger: 0.18,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: journeyListRef.current,
-                        start: "top 75%",
-                    },
-                }
-            );
         },
         { scope: container, dependencies: [displayedExperiences] }
     );
@@ -177,7 +220,7 @@ const Experience = () => {
                 <div ref={journeyListRef} className="relative w-full">
                     {/* Central Line Track */}
                     <div
-                        className="absolute left-3 md:left-1/2 -translate-x-1/2 top-4 bottom-4 w-[2px] rounded-full pointer-events-none"
+                        className="exp-timeline-track absolute left-3 md:left-1/2 -translate-x-1/2 top-4 bottom-4 w-[2px] rounded-full pointer-events-none"
                         style={{ background: "var(--glass-border)" }}
                         aria-hidden="true"
                     >
@@ -200,7 +243,7 @@ const Experience = () => {
                             >
                                 {/* Milestone Dot on Line */}
                                 <div
-                                    className="absolute left-3 md:left-1/2 -translate-x-1/2 top-5 w-4 h-4 rounded-full z-10 pointer-events-none transition-transform duration-300"
+                                    className="exp-dot absolute left-3 md:left-1/2 -translate-x-1/2 top-5 w-4 h-4 rounded-full z-10 pointer-events-none"
                                     style={{
                                         border: "2px solid var(--primary)",
                                         background: "var(--background)",
